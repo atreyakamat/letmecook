@@ -1,0 +1,35 @@
+{
+  "build": {
+    "beforeDevCommand": "pnpm --filter @letmecook/web dev",
+    "beforeBuildCommand": "pnpm --filter @letmecook/web build",
+    "devPath": "http://localhost:3000",
+    "distDir": "../web/out"
+  },
+  "package": {
+    "productName": "letmecook",
+    "version": "0.1.0"
+  },
+  "tauri": {
+    "allowlist": {
+      "all": true
+    },
+    "bundle": {
+      "active": true,
+      "category": "Education",
+      "identifier": "com.letmecook.app",
+      "targets": "all"
+    },
+    "security": {
+      "csp": null
+    },
+    "windows": [
+      {
+        "fullscreen": false,
+        "height": 900,
+        "resizable": true,
+        "title": "letmecook — AI Memory Operating System",
+        "width": 1400
+      }
+    ]
+  }
+}

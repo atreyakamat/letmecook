@@ -1,0 +1,20 @@
+{
+  "name": "@letmecook/knowledge-engine",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc --build",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@letmecook/shared": "workspace:*",
+    "@letmecook/scheduler": "workspace:*",
+    "@letmecook/ai-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "paths": {
+      "@letmecook/shared": ["packages/shared/dist/index.d.ts"],
+      "@letmecook/scheduler": ["packages/scheduler/dist/index.d.ts"],
+      "@letmecook/ai-engine": ["packages/ai-engine/dist/index.d.ts"],
+      "@letmecook/knowledge-engine": ["packages/knowledge-engine/dist/index.d.ts"],
+      "@letmecook/graph-engine": ["packages/graph-engine/dist/index.d.ts"],
+      "@letmecook/review-engine": ["packages/review-engine/dist/index.d.ts"],
+      "@letmecook/analytics": ["packages/analytics/dist/index.d.ts"],
+      "@letmecook/embeddings": ["packages/embeddings/dist/index.d.ts"],
+      "@letmecook/ui": ["packages/ui/dist/index.d.ts"]
+    }
+  }
+}

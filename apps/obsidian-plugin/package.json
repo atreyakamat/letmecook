@@ -1,0 +1,17 @@
+{
+  "name": "letmecook-obsidian-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc --build",
+    "dev": "tsc -w"
+  },
+  "dependencies": {
+    "obsidian": "^1.5.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.8.1",
+    "typescript": "^5.6.3"
+  }
+}

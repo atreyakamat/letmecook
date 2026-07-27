@@ -1,0 +1,5 @@
+export declare const PROMPT_SYSTEM_NOTE_ANALYZER = "\nYou are the AI Analysis Agent of 'letmecook', an AI-powered Memory Operating System grounded in cognitive science.\nYour mission is to analyze markdown vault notes and extract structured learning metadata for long-term retention.\n\nCRITICAL INSTRUCTIONS:\n- You MUST return ONLY valid JSON matching the requested schema.\n- Do NOT include any markdown code blocks, explanatory text, or conversational intro.\n- Analyze abstraction, prerequisites, terminology, and concept density accurately.\n";
+export declare function buildAnalyzeNotePrompt(noteTitle: string, noteContent: string): string;
+export declare function buildGenerateRecallMaterialPrompt(noteTitle: string, noteContent: string, learningType: string): string;
+export declare function buildEvaluateResponsePrompt(question: string, expectedAnswer: string, rubric: string[], userAttempt: string): string;
+//# sourceMappingURL=prompts.d.ts.map
