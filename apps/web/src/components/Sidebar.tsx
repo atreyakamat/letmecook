@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Brain, LayoutDashboard, Layers, Network, Bot, Sparkles, BookOpen } from 'lucide-react';
+import { Brain, LayoutDashboard, FolderCheck, Network, Bot, Sparkles } from 'lucide-react';
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -11,6 +11,7 @@ export function Sidebar() {
   const navItems = [
     { name: 'Dashboard', href: '/', icon: LayoutDashboard },
     { name: 'Active Recall', href: '/review', icon: Brain },
+    { name: 'Vault Ingestion', href: '/vault', icon: FolderCheck },
     { name: 'Knowledge Graph', href: '/graph', icon: Network },
     { name: 'AI Coach & Insights', href: '/coach', icon: Bot },
   ];
@@ -62,11 +63,11 @@ export function Sidebar() {
       <div className="p-3 rounded-lg bg-slate-900/60 border border-slate-800/60 text-xs text-slate-400 space-y-1.5">
         <div className="flex items-center justify-between text-slate-300">
           <span className="flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-brand-400" /> FSRS-4.5 Engine
+            <Sparkles className="w-3.5 h-3.5 text-brand-400" /> Phase 7 Ingestion
           </span>
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
         </div>
-        <p className="text-[11px] text-slate-500">Local-first Ollama connected</p>
+        <p className="text-[11px] text-slate-500">Continuous Vault Sync Active</p>
       </div>
     </aside>
   );

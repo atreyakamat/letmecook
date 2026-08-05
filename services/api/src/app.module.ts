@@ -1,14 +1,42 @@
 import { Module } from '@nestjs/common';
-import { NotesController } from './notes/notes.controller.js';
-import { NotesService } from './notes/notes.service.js';
-import { ReviewController } from './review/review.controller.js';
-import { ReviewService } from './review/review.service.js';
-import { GraphController } from './graph/graph.controller.js';
-import { AnalyticsController } from './analytics/analytics.controller.js';
+import { NotesController } from './notes/notes.controller';
+import { NotesService } from './notes/notes.service';
+import { ReviewController } from './review/review.controller';
+import { ReviewService } from './review/review.service';
+import { GraphController } from './graph/graph.controller';
+import { AnalyticsController } from './analytics/analytics.controller';
+import { VaultController } from './vault/vault.controller';
+import { VaultService } from './vault/vault.service';
+import { CoachController } from './coach/coach.controller';
+import { CoachService } from './coach/coach.service';
+import { FeynmanController } from './review/feynman.controller';
+import { TutorController } from './coach/tutor.controller';
+import { TutorService } from './coach/tutor.service';
+import { ConnectorsController } from './connectors/connectors.controller';
+import { ConnectorsService } from './connectors/connectors.service';
+import { SocraticController } from './review/socratic.controller';
 
 @Module({
   imports: [],
-  controllers: [NotesController, ReviewController, GraphController, AnalyticsController],
-  providers: [NotesService, ReviewService],
+  controllers: [
+    NotesController,
+    ReviewController,
+    GraphController,
+    AnalyticsController,
+    VaultController,
+    CoachController,
+    FeynmanController,
+    TutorController,
+    ConnectorsController,
+    SocraticController,
+  ],
+  providers: [
+    NotesService,
+    ReviewService,
+    VaultService,
+    CoachService,
+    TutorService,
+    ConnectorsService,
+  ],
 })
 export class AppModule {}

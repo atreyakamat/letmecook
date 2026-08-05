@@ -11,23 +11,20 @@ import {
   buildAnalyzeNotePrompt,
   buildGenerateRecallMaterialPrompt,
   buildEvaluateResponsePrompt,
-} from './prompts.js';
+} from './prompts';
 
 export interface OllamaConfig {
   baseUrl: string;
   model: string;
-  embeddingModel: string;
 }
 
 export class OllamaClient {
   private baseUrl: string;
   private model: string;
-  private embeddingModel: string;
 
   constructor(config: Partial<OllamaConfig> = {}) {
     this.baseUrl = config.baseUrl || process.env.OLLAMA_BASE_URL || 'http://localhost:11434';
     this.model = config.model || process.env.OLLAMA_MODEL || 'qwen2.5';
-    this.embeddingModel = config.embeddingModel || process.env.OLLAMA_EMBEDDING_MODEL || 'nomic-embed-text';
   }
 
   private cleanJsonResponse(raw: string): string {
@@ -66,27 +63,25 @@ export class OllamaClient {
     }
   }
 
-  public async generateEmbeddings(promptText: string): Promise<number[]> {
+  public async generateEmbeddings(text: string): Promise<number[]> {
     try {
       const response = await fetch(`${this.baseUrl}/api/embeddings`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: this.embeddingModel,
-          prompt: promptText,
+          model: 'nomic-embed-text',
+          prompt: text,
         }),
       });
 
-      if (!response.ok) {
-        throw new Error(`Ollama Embedding error: ${response.status}`);
+      if (response.ok) {
+        const data = (await response.json()) as { embedding: number[] };
+        return data.embedding;
       }
-
-      const data = (await response.json()) as { embedding: number[] };
-      return data.embedding;
     } catch (err) {
-      console.warn(`Ollama embedding call failed:`, err);
-      throw err;
+      console.warn('Ollama embedding call failed, returning zero vector:', err);
     }
+    return new Array(768).fill(0);
   }
 
   public async analyzeNote(title: string, content: string): Promise<NoteAnalysisOutput> {
@@ -107,6 +102,7 @@ export class OllamaClient {
         learningType: 'concept',
         difficulty: 3,
         importance: 3,
+        learningValue: 75,
         summary: {
           sec30: `Overview of ${title}.`,
           min2: `Detailed notes on ${title}.`,

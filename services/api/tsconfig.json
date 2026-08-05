@@ -1,12 +1,19 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "module": "CommonJS",
-    "moduleResolution": "node",
-    "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
     "outDir": "./dist",
-    "rootDir": "./src"
+    "rootDir": "./src",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*"],
+  "references": [
+    { "path": "../../packages/shared" },
+    { "path": "../../packages/ai-engine" },
+    { "path": "../../packages/knowledge-engine" },
+    { "path": "../../packages/scheduler" },
+    { "path": "../../packages/connectors/obsidian" },
+    { "path": "../../packages/connectors/pdf" },
+    { "path": "../../packages/connectors/github" }
+  ]
 }

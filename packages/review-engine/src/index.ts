@@ -1,2 +1,5 @@
-export * from './evaluator.js';
-export * from './review-session.js';
+export * from './evaluator';
+export * from './review-session';
+export * from './adaptive-strategy';
+export * from './tutor-personalities';
+export * from './socratic-tutor';

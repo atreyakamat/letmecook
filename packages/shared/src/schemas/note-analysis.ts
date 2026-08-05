@@ -21,6 +21,7 @@ export const NoteAnalysisSchema = z.object({
   ]).describe('Primary learning format classification'),
   difficulty: z.number().min(1).max(5).describe('Estimated cognitive complexity from 1 (trivial) to 5 (expert)'),
   importance: z.number().min(1).max(5).describe('Estimated foundational/career relevance from 1 (minor) to 5 (critical)'),
+  learningValue: z.number().min(0).max(100).describe('Learning Value Score from 0 (temporary/scratchpad) to 100 (essential mastery concept)'),
   summary: z.object({
     sec30: z.string().describe('Single sentence 30-second quick summary'),
     min2: z.string().describe('Key takeaways 2-minute overview'),
@@ -59,7 +60,7 @@ export type RecallMaterialOutput = z.infer<typeof RecallMaterialSchema>;
 export const ResponseEvaluationSchema = z.object({
   score: z.number().min(0).max(100).describe('Percentage score based on accuracy and completeness'),
   suggestedRating: z.enum(['again', 'hard', 'good', 'easy']).describe('Recommended FSRS rating derived from user attempt'),
-  feedback: z.string().describe('Constructive feedback explaining what was missed or correct'),
+  feedback: z.string().describe('Constructive feedback explaining what was right or missing'),
   missedKeyPoints: z.array(z.string()).describe('Key concepts missing from user attempt')
 });
 

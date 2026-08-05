@@ -7,38 +7,47 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Note {
-  id        String   @id @default(uuid())
-  vaultPath String   @unique
-  title     String
-  content   String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model SourceDocument {
+  id           String   @id @default(uuid())
+  sourceType   String   // obsidian, pdf, github, etc.
+  sourceUri    String   @unique
+  title        String
+  rawContent   String
+  cleanContent String
+  metadataJson String   // JSON metadata (author, tags, hierarchy)
+  hash         String   // SHA-256 content hash
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   knowledgeItem KnowledgeItem?
 }
 
 model KnowledgeItem {
   id                String   @id @default(uuid())
-  noteId            String   @unique
+  documentId        String   @unique
   topic             String
   category          String
   learningType      String
   difficulty        Int
   importance        Int
+  learningValue     Int      @default(50) // 0 to 100 Learning Value Classifier
+  state             String   @default("NEW") // KnowledgeState enum string
   summaryJson       String
   tagsJson          String
   keywordsJson      String
   prerequisitesJson String
   retentionEstimate Float    @default(1.0)
   masteryScore      Int      @default(0)
+  aiModel           String   @default("qwen2.5")
+  promptVersion     String   @default("v4")
+  aiConfidence      Float    @default(0.9)
   lastReviewedAt    DateTime?
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
-  note Note @relation(fields: [noteId], references: [id], onDelete: Cascade)
-  questions ActiveRecallQuestion[]
-  card FSRSCard?
+  document   SourceDocument         @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  questions  ActiveRecallQuestion[]
+  card       FSRSCard?
   reviewLogs ReviewLog[]
 }
 
@@ -79,7 +88,18 @@ model ReviewLog {
   rating          Int
   state           Int
   elapsedDays     Float
+  userAttempt     String?
+  aiFeedback      String?
   reviewedAt      DateTime @default(now())
 
   knowledgeItem KnowledgeItem @relation(fields: [knowledgeItemId], references: [id], onDelete: Cascade)
+}
+
+model DuplicateFlag {
+  id              String   @id @default(uuid())
+  knowledgeItemIdA String
+  knowledgeItemIdB String
+  similarityScore Float
+  recommendation  String   // merge, ignore, separate
+  createdAt       DateTime @default(now())
 }

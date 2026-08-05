@@ -41,7 +41,7 @@ export class ReviewSessionManager {
     const evaluation = await this.evaluator.evaluateAttempt({
       questionId: currentQuestion.id,
       userAttempt,
-      expectedAnswer: currentQuestion.expectedAnswer,
+      expectedAnswer: currentQuestion.expectedAnswer || '',
       rubric: currentQuestion.rubric,
       questionType: currentQuestion.type,
     });

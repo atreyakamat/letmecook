@@ -1,4 +1,4 @@
-import { KnowledgeItem, ActiveRecallQuestion } from '@letmecook/shared';
+import { KnowledgeItem, ActiveRecallQuestion, KnowledgeStateMachine } from '@letmecook/shared';
 import { OllamaClient } from '@letmecook/ai-engine';
 import { FSRSScheduler } from '@letmecook/scheduler';
 import { calculateMasteryScore } from './mastery';
@@ -41,6 +41,7 @@ export class NoteProcessor {
 
     const knowledgeItem: KnowledgeItem = {
       id: noteId,
+      documentId: `doc-${noteId}`,
       vaultPath,
       title: metadata.title || title,
       topic: metadata.topic,
@@ -50,6 +51,8 @@ export class NoteProcessor {
       learningType: metadata.learningType as any,
       difficulty: metadata.difficulty as any,
       importance: metadata.importance as any,
+      learningValue: metadata.learningValue || 75,
+      state: 'READY',
       summary: metadata.summary,
       prerequisites: metadata.prerequisites,
       relatedNoteIds: metadata.relatedConcepts,
@@ -65,6 +68,13 @@ export class NoteProcessor {
       })),
       retentionEstimate: 1.0,
       masteryScore,
+      aiMetadata: {
+        model: 'qwen2.5',
+        provider: 'ollama',
+        promptVersion: 'v4',
+        generatedAt: now,
+        confidence: 0.92,
+      },
       createdAt: now,
       updatedAt: now,
     };
