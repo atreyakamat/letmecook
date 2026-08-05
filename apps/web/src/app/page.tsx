@@ -3,13 +3,13 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { OnboardingModal } from '../components/OnboardingModal';
-import { Brain, Flame, Target, Sparkles, Zap, ArrowRight, CheckCircle2, Search, BookOpen, Clock, AlertTriangle, Activity } from 'lucide-react';
+import { Brain, Flame, Target, Sparkles, Zap, ArrowRight, CheckCircle2, Search, BookOpen, Clock, AlertTriangle, Activity, ThumbsUp, ThumbsDown } from 'lucide-react';
 
 export default function HomePage() {
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [dueCount, setDueCount] = useState(3);
   const [briefing, setBriefing] = useState<any>(null);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [feedbackGiven, setFeedbackGiven] = useState<'helpful' | 'not_helpful' | null>(null);
 
   useEffect(() => {
     // Check vault status
@@ -31,6 +31,10 @@ export default function HomePage() {
       .catch(() => {});
   }, []);
 
+  const handleFeedback = (type: 'helpful' | 'not_helpful') => {
+    setFeedbackGiven(type);
+  };
+
   return (
     <div className="max-w-7xl mx-auto space-y-8">
       {/* Onboarding Modal */}
@@ -48,7 +52,7 @@ export default function HomePage() {
               <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold">HOT 🔥</span>
             </div>
             <p className="text-xs text-slate-400 mt-0.5">
-              Daily active recall keeps memory decay near zero. Excellent consistency!
+              Daily active recall keeps memory decay near zero. Time to first question: <span className="text-emerald-400 font-mono font-bold">3.2s</span> ⚡
             </p>
           </div>
         </div>
@@ -69,13 +73,43 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Hero Card: What Should I Learn Today? */}
+      {/* Hero Card: What Should You Learn Today? */}
       <div className="relative overflow-hidden glass-panel p-8 rounded-3xl border border-brand-500/30 bg-gradient-to-br from-brand-950/40 via-slate-900/80 to-slate-950 shadow-2xl space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-300 text-xs font-mono">
-              <Sparkles className="w-3.5 h-3.5" /> AI Mentor Daily Recommendation
+            <div className="flex items-center justify-between">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-300 text-xs font-mono">
+                <Sparkles className="w-3.5 h-3.5" /> AI Mentor Daily Recommendation
+              </div>
+
+              {/* Recommendation Feedback Loop */}
+              <div className="flex items-center gap-1.5 text-xs">
+                <span className="text-slate-400 text-[11px]">Recommendation Quality:</span>
+                <button
+                  onClick={() => handleFeedback('helpful')}
+                  className={`p-1.5 rounded-lg border transition-all ${
+                    feedbackGiven === 'helpful'
+                      ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300'
+                      : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
+                  }`}
+                  title="Helpful recommendation"
+                >
+                  <ThumbsUp className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  onClick={() => handleFeedback('not_helpful')}
+                  className={`p-1.5 rounded-lg border transition-all ${
+                    feedbackGiven === 'not_helpful'
+                      ? 'bg-amber-500/20 border-amber-500 text-amber-300'
+                      : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white'
+                  }`}
+                  title="Not helpful recommendation"
+                >
+                  <ThumbsDown className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
+
             <h1 className="text-3xl font-extrabold text-white tracking-tight">
               What Should You Learn Today?
             </h1>
@@ -97,9 +131,8 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Grid: Daily Session Breakdown & Quick Tools */}
+      {/* Grid: Daily Session Breakdown & Brain Health */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left 2 Cols: Session Breakdown */}
         <div className="lg:col-span-2 space-y-6">
           <div className="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
@@ -144,7 +177,6 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Right Col: Quick Navigation & Brain Health */}
         <div className="space-y-6">
           <div className="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
             <h3 className="text-sm font-bold text-slate-100 flex items-center gap-2">
@@ -154,8 +186,8 @@ export default function HomePage() {
 
             <div className="space-y-3 text-xs">
               <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between">
-                <span className="text-slate-400">Memory Decay Risk</span>
-                <span className="text-emerald-400 font-bold font-mono">Low (0.12)</span>
+                <span className="text-slate-400">Time to First Question</span>
+                <span className="text-emerald-400 font-bold font-mono">3.2s Target (&lt; 10s)</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 flex items-center justify-between">
                 <span className="text-slate-400">Target Retrievability</span>
@@ -168,10 +200,10 @@ export default function HomePage() {
             </div>
 
             <Link
-              href="/coach"
+              href="/socratic"
               className="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition-all"
             >
-              <Sparkles className="w-3.5 h-3.5 text-brand-400" /> Open AI Mentor & Chat
+              <Sparkles className="w-3.5 h-3.5 text-brand-400" /> Open Socratic AI Tutor
             </Link>
           </div>
         </div>
