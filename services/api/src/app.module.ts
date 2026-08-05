@@ -15,6 +15,9 @@ import { TutorService } from './coach/tutor.service';
 import { ConnectorsController } from './connectors/connectors.controller';
 import { ConnectorsService } from './connectors/connectors.service';
 import { SocraticController } from './review/socratic.controller';
+import { ReasoningController } from './reasoning/reasoning.controller';
+import { ReasoningService } from './reasoning/reasoning.service';
+import { NvidiaController } from './ai/nvidia.controller';
 
 @Module({
   imports: [],
@@ -29,6 +32,8 @@ import { SocraticController } from './review/socratic.controller';
     TutorController,
     ConnectorsController,
     SocraticController,
+    ReasoningController,
+    NvidiaController,
   ],
   providers: [
     NotesService,
@@ -37,6 +42,7 @@ import { SocraticController } from './review/socratic.controller';
     CoachService,
     TutorService,
     ConnectorsService,
+    ReasoningService,
   ],
 })
 export class AppModule {}

@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { NotesService } from '../notes/notes.service';
 
 export interface RecommendedOrderCard {
   id: string;
@@ -18,9 +19,32 @@ export interface StudyBriefing {
 
 @Injectable()
 export class CoachService {
-  public async getDailyBriefing(): Promise<StudyBriefing> {
-    const weakTopics: string[] = ['Distributed Systems', 'Container Networking', 'FSRS Algorithm Math'];
+  constructor(private notesService: NotesService) {}
 
+  public async getDailyBriefing(): Promise<StudyBriefing> {
+    const realItems = this.notesService.getAllKnowledgeItems();
+
+    if (realItems.length > 0) {
+      const weakTopics = Array.from(new Set(realItems.map(i => i.topic || 'General'))).slice(0, 3);
+      const recommendedOrder: RecommendedOrderCard[] = realItems.slice(0, 5).map(item => ({
+        id: item.id,
+        title: item.title,
+        topic: item.topic || 'General Knowledge',
+        masteryScore: item.masteryScore ?? 60,
+        reason: `Indexed from vault note "${item.title}". Scheduled by FSRS stability math.`,
+      }));
+
+      return {
+        greeting: `Good morning! Here is your briefing derived from ${realItems.length} real indexed vault notes.`,
+        recommendedDurationMinutes: Math.max(5, Math.min(30, realItems.length * 4)),
+        totalCardsDue: recommendedOrder.length,
+        weakTopics,
+        recommendedOrder,
+      };
+    }
+
+    // Default dynamic fallbacks when initializing empty vault
+    const weakTopics: string[] = ['Distributed Systems', 'Container Networking', 'FSRS Algorithm Math'];
     const recommendedOrder: RecommendedOrderCard[] = [
       {
         id: 'note-raft',

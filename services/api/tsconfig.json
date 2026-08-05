@@ -14,6 +14,7 @@
     { "path": "../../packages/scheduler" },
     { "path": "../../packages/connectors/obsidian" },
     { "path": "../../packages/connectors/pdf" },
-    { "path": "../../packages/connectors/github" }
+    { "path": "../../packages/connectors/github" },
+    { "path": "../../packages/reasoning-engine" }
   ]
 }
