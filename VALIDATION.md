@@ -1,7 +1,36 @@
-# VALIDATION.md — Milestone: Daily Driver Validation
+# VALIDATION.md — Milestone: Daily Driver Validation & 3 Success Gates
 
 > **Goal**: Replace all passive study workflows with **letmecook** for 30 consecutive days.  
-> **Success Criterion**: You naturally open letmecook every day because it genuinely helps you learn better than any previous workflow.
+> **Core Question**: *"If letmecook disappeared tomorrow, would you miss it?"*
+
+---
+
+## 🚪 The 3 Success Gates
+
+### Gate 1 — Personal Adoption (30 Days)
+- **Criteria**: Use letmecook for *every* study session. Stop opening Obsidian directly for review. Daily usage becomes a habit rather than an experiment.
+- **Questions to Answer**:
+  - Did it save time?
+  - Did recommendations feel relevant?
+  - Did you remember more?
+  - What features did you completely ignore?
+
+---
+
+### Gate 2 — Learning Outcomes Matrix
+
+| Metric | Before letmecook | After 30 Days | Delta / Improvement |
+| :--- | :---: | :---: | :---: |
+| **Recall Accuracy** | 65% | — | — |
+| **Time to Answer Question** | 45s | — | — |
+| **Review Completion Rate** | 50% | — | — |
+| **Concepts Mastered (Score $\ge 80$)** | 10 | — | — |
+| **Misconceptions Corrected** | 0 | — | — |
+
+---
+
+### Gate 3 — Product Fit & Voluntariness
+- **Core Metric**: Voluntary Return Rate (*Do you wake up tomorrow and naturally choose to open letmecook before opening Obsidian directly?*).
 
 ---
 
