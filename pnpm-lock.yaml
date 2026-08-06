@@ -215,6 +215,25 @@ importers:
         specifier: ^5.6.3
         version: 5.9.3
 
+  packages/reasoning-engine:
+    dependencies:
+      '@letmecook/analytics':
+        specifier: workspace:*
+        version: link:../analytics
+      '@letmecook/graph-engine':
+        specifier: workspace:*
+        version: link:../graph-engine
+      '@letmecook/shared':
+        specifier: workspace:*
+        version: link:../shared
+    devDependencies:
+      '@types/node':
+        specifier: ^22.8.1
+        version: 22.20.1
+      typescript:
+        specifier: ^5.6.3
+        version: 5.9.3
+
   packages/review-engine:
     dependencies:
       '@letmecook/ai-engine':
@@ -293,6 +312,9 @@ importers:
       '@letmecook/knowledge-engine':
         specifier: workspace:*
         version: link:../../packages/knowledge-engine
+      '@letmecook/reasoning-engine':
+        specifier: workspace:*
+        version: link:../../packages/reasoning-engine
       '@letmecook/scheduler':
         specifier: workspace:*
         version: link:../../packages/scheduler
