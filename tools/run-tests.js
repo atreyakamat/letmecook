@@ -19,6 +19,7 @@ const testCategories = [
       { name: 'Adaptive Review Strategy Router', path: 'packages/review-engine/src/__tests__/run-adaptive-test.js' },
       { name: 'Socratic Tutor Engine', path: 'packages/review-engine/src/__tests__/run-socratic-test.js' },
       { name: 'Dynamic Learning Path Optimizer', path: 'packages/graph-engine/src/__tests__/run-path-test.js' },
+      { name: 'Autonomous Learning Operating System', path: 'packages/scheduler/src/__tests__/run-autonomous-test.js' },
     ],
   },
   {
@@ -81,5 +82,5 @@ if (totalSuitesFailed > 0) {
   console.error(`\n❌ ${totalSuitesFailed} Test Suite(s) Failed!`);
   process.exit(1);
 } else {
-  console.log('\n🎉 ALL 14 EMPIRICAL TEST SUITES & SAFEGUARDS PASSED CLEANLY!\n');
+  console.log('\n🎉 ALL 15 EMPIRICAL TEST SUITES & SAFEGUARDS PASSED CLEANLY!\n');
 }
