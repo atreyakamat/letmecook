@@ -18,6 +18,7 @@ import { SocraticController } from './review/socratic.controller';
 import { ReasoningController } from './reasoning/reasoning.controller';
 import { ReasoningService } from './reasoning/reasoning.service';
 import { NvidiaController } from './ai/nvidia.controller';
+import { TelemetryController } from './analytics/telemetry.controller';
 
 @Module({
   imports: [],
@@ -34,6 +35,7 @@ import { NvidiaController } from './ai/nvidia.controller';
     SocraticController,
     ReasoningController,
     NvidiaController,
+    TelemetryController,
   ],
   providers: [
     NotesService,

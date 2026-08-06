@@ -26,6 +26,7 @@ const testCategories = [
       { name: 'Memory Forgetting Predictor', path: 'packages/analytics/src/__tests__/run-forgetting-test.js' },
       { name: 'Misconception Tracker', path: 'packages/analytics/src/__tests__/run-misconception-test.js' },
       { name: 'Knowledge Reasoning Engine', path: 'packages/reasoning-engine/src/__tests__/run-reasoning-test.js' },
+      { name: 'Learning Telemetry & Research Suite', path: 'packages/analytics/src/__tests__/run-telemetry-test.js' },
     ],
   },
   {
@@ -77,5 +78,5 @@ if (totalSuitesFailed > 0) {
   console.error(`\n❌ ${totalSuitesFailed} Test Suite(s) Failed!`);
   process.exit(1);
 } else {
-  console.log('\n🎉 ALL 10 EMPIRICAL TEST SUITES & SAFEGUARDS PASSED CLEANLY!\n');
+  console.log('\n🎉 ALL EMPIRICAL TEST SUITES & SAFEGUARDS PASSED CLEANLY!\n');
 }
