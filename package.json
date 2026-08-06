@@ -13,7 +13,7 @@
     "build": "pnpm --filter \"@letmecook/*\" build && pnpm --filter letmecook-obsidian-plugin build",
     "dev:api": "pnpm --filter @letmecook/api dev",
     "dev:web": "pnpm --filter @letmecook/web dev",
-    "test": "node packages/shared/src/__tests__/run-theme-token-check.js && node packages/shared/src/__tests__/run-state-test.js && node packages/knowledge-engine/src/__tests__/run-learning-value-test.js && node packages/review-engine/src/__tests__/run-adaptive-test.js && node packages/review-engine/src/__tests__/run-socratic-test.js && node packages/graph-engine/src/__tests__/run-path-test.js && node packages/analytics/src/__tests__/run-forgetting-test.js && node packages/analytics/src/__tests__/run-misconception-test.js && node packages/reasoning-engine/src/__tests__/run-reasoning-test.js && node packages/ai-engine/src/__tests__/run-nvidia-test.js"
+    "test": "node tools/run-tests.js"
   },
   "devDependencies": {
     "typescript": "^5.6.3"
