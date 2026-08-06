@@ -5,3 +5,6 @@ export * from './experiment-framework';
 export * from './recommendation-feedback';
 export * from './telemetry-export';
 export * from './benchmark-tracker';
+export * from './learning-evaluator';
+export * from './report-generator';
+export * from './ai-self-evaluation';
