@@ -1,71 +1,46 @@
-# VALIDATION.md — Milestone: Daily Driver Validation & 3 Success Gates
+# VALIDATION.md — 30-Day Real World Dogfooding & Validation Contract
 
-> **Goal**: Replace all passive study workflows with **letmecook** for 30 consecutive days.  
-> **Core Question**: *"If letmecook disappeared tomorrow, would you miss it?"*
-
----
-
-## 🚪 The 3 Success Gates
-
-### Gate 1 — Personal Adoption (30 Days)
-- **Criteria**: Use letmecook for *every* study session. Stop opening Obsidian directly for review. Daily usage becomes a habit rather than an experiment.
-- **Questions to Answer**:
-  - Did it save time?
-  - Did recommendations feel relevant?
-  - Did you remember more?
-  - What features did you completely ignore?
+> **Architecture Status**: Frozen (`v1.0.0-alpha`)  
+> **Primary Metric**: Time from opening letmecook to answering 1st question $\le 10$ seconds.  
+> **Redefined Success Criteria**: *"Did letmecook become the first place I think when I want to learn something?"*
 
 ---
 
-### Gate 2 — Learning Outcomes Matrix
+## 📅 The 4 Validation Checkpoints
 
-| Metric | Before letmecook | After 30 Days | Delta / Improvement |
-| :--- | :---: | :---: | :---: |
-| **Recall Accuracy** | 65% | — | — |
-| **Time to Answer Question** | 45s | — | — |
-| **Review Completion Rate** | 50% | — | — |
-| **Concepts Mastered (Score $\ge 80$)** | 10 | — | — |
-| **Misconceptions Corrected** | 0 | — | — |
+### 1. Day 3 — First Impression Checkpoint
+- Did onboarding friction appear?
+- Did I hesitate before starting?
+- Was the first question useful?
+- Did I already bypass letmecook for something else?
 
----
+### 2. Day 7 — Habit Formation Checkpoint
+- Am I opening letmecook automatically?
+- Which page do I actually use?
+- Which page have I never opened?
+- What recommendation did I ignore repeatedly?
 
-### Gate 3 — Product Fit & Voluntariness
-- **Core Metric**: Voluntary Return Rate (*Do you wake up tomorrow and naturally choose to open letmecook before opening Obsidian directly?*).
+### 3. Day 14 — Workflow Replacement Checkpoint
+- When did I still switch to Obsidian?
+- When did I still ask ChatGPT directly?
+- When did Google beat letmecook?
 
----
-
-## 📊 3-Week Validation Matrix
-
-| Metric | Week 1 Target | Week 1 Actual | Week 2 Actual | Week 3 Actual |
-| :--- | :---: | :---: | :---: | :---: |
-| **Days Used (out of 7)** | **7 / 7** | — | — | — |
-| **Average Study Minutes / Day** | **15 - 20 mins** | — | — | — |
-| **Reviews Completed** | **50+** | — | — | — |
-| **New Notes & Docs Imported** | **20+** | — | — | — |
-| **AI Recommendations Followed** | **80%+** | — | — | — |
-| **Concepts Mastered (Score $\ge 80$)** | **10+** | — | — | — |
-| **Times AI Was Genuinely Helpful** | Track Count | — | — | — |
-| **Times AI Was Wrong / Hallucinated** | Track Count | — | — | — |
-| **Features Never Used** | Track Names | — | — | — |
+### 4. Day 30 — Validation Report Checkpoint
+- Did it replace my learning workflow?
+- What became indispensable?
+- What was unnecessary?
+- Which assumptions were wrong?
+- What deserves a `v1.0.1` release?
 
 ---
 
-## ❓ Daily 5-Question Reflection Protocol
+## ⚠️ Avoidance Log Protocol
 
-Every evening after completing your study session, ask yourself:
+Every time you deliberately choose *not* to open letmecook during a study session, log the entry in `DOGFOOD.md`:
 
-1. **What did I use without thinking?**
-2. **What felt slow or annoying?**
-3. **What recommendation surprised me (in a good or bad way)?**
-4. **Did I learn something I otherwise would have forgotten?**
-5. **What did I expect the AI to do that it didn't?**
-
----
-
-## 📚 Active Study Workloads
-- Python Bootcamp & Advanced AsyncIO
-- Backend Engineering (NestJS, PostgreSQL, Prisma)
-- Distributed Systems & Consensus Protocols (Raft, Paxos)
-- Docker & Kubernetes Networking
-- System Design & High Availability Architectures
-- College Subjects & Project Documentation
+```text
+Date: YYYY-MM-DD
+What I used instead: (Obsidian / ChatGPT / Google / YouTube)
+Why: (Friction, speed, specific UI preference)
+Could letmecook realistically have helped?: (Yes / No — explanation)
+```
