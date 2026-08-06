@@ -9,6 +9,7 @@ const testCategories = [
     suites: [
       { name: 'Tailwind Theme Token Safeguard', path: 'packages/shared/src/__tests__/run-theme-token-check.js' },
       { name: 'Production Audit & Reliability Safeguard', path: 'packages/shared/src/__tests__/run-production-audit-test.js' },
+      { name: 'UX & Navigation Integrity Safeguard', path: 'packages/shared/src/__tests__/run-ux-audit-test.js' },
     ],
   },
   {
@@ -82,5 +83,5 @@ if (totalSuitesFailed > 0) {
   console.error(`\n❌ ${totalSuitesFailed} Test Suite(s) Failed!`);
   process.exit(1);
 } else {
-  console.log('\n🎉 ALL 15 EMPIRICAL TEST SUITES & SAFEGUARDS PASSED CLEANLY!\n');
+  console.log('\n🎉 ALL 16 EMPIRICAL TEST SUITES & SAFEGUARDS PASSED CLEANLY!\n');
 }
