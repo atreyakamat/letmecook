@@ -33,6 +33,7 @@ const testCategories = [
     name: '🤖 AI & Cloud Integrations',
     suites: [
       { name: 'NVIDIA NIM API & AIRegistry Provider', path: 'packages/ai-engine/src/__tests__/run-nvidia-test.js' },
+      { name: 'Context-Aware AI Study Engine', path: 'packages/ai-engine/src/__tests__/run-context-engine-test.js' },
     ],
   },
 ];
