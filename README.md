@@ -64,4 +64,4 @@ On first launch, letmecook auto-detects your local Obsidian vault (or sample vau
 
 ## 📝 Personal Usage Feedback Log
 
-Log daily friction points, magical moments, and feature wishlists directly in [DOGFOOD.md](file:///c:/Projects/letmecook/DOGFOOD.md).
+Log daily friction points, magical moments, and feature wishlists directly in [DOGFOOD.md](DOGFOOD.md).
